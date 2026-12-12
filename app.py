@@ -3,7 +3,6 @@ import pickle
 
 import pandas as pd
 from flask import Flask, render_template, request
-from nltk.corpus import stopwords
 from nltk.tokenize import word_tokenize
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.neighbors import KNeighborsClassifier
@@ -17,6 +16,7 @@ DATA_PATHS = (
 )
 DATA_PATH = next((path for path in DATA_PATHS if path.is_file()), None)
 MODEL_PATH = BASE_DIR / "disease_model.pkl"
+STOP_WORDS_PATH = BASE_DIR / "english_stopwords.txt"
 
 
 def preprocess_text(text: str) -> str:
@@ -25,7 +25,7 @@ def preprocess_text(text: str) -> str:
     return " ".join(words)
 
 
-STOP_WORDS = set(stopwords.words("english"))
+STOP_WORDS = set(STOP_WORDS_PATH.read_text(encoding="utf-8").splitlines())
 
 if MODEL_PATH.exists():
     with MODEL_PATH.open("rb") as model_file:
