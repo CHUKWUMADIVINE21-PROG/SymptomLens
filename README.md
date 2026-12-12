@@ -40,6 +40,3 @@ templates/
 
 The CSV must contain `label` and `text` columns.
 
-## Disclaimer
-
-This is an educational demonstration, not a medical diagnostic tool. Consult a qualified healthcare professional about health concerns.
